@@ -7,34 +7,13 @@
 </head>
 <style>
 * {
-    color-scheme: dark;
-    --color-base-100: oklch(30.857% .023 264.149);
-    --color-base-200: oklch(28.036% .019 264.182);
-    --color-base-300: oklch(26.346% .018 262.177);
-    --color-base-content: oklch(82.901% .031 222.959);
-    --color-primary: oklch(86.133% .141 139.549);
-    --color-primary-content: oklch(17.226% .028 139.549);
-    --color-secondary: oklch(73.375% .165 35.353);
-    --color-secondary-content: oklch(14.675% .033 35.353);
-    --color-accent: oklch(74.229% .133 311.379);
-    --color-accent-content: oklch(14.845% .026 311.379);
-    --color-neutral: oklch(24.731% .02 264.094);
-    --color-neutral-content: oklch(82.901% .031 222.959);
-    --color-info: oklch(86.078% .142 206.182);
-    --color-info-content: oklch(17.215% .028 206.182);
-    --color-success: oklch(86.171% .142 166.534);
-    --color-success-content: oklch(17.234% .028 166.534);
-    --color-warning: oklch(86.163% .142 94.818);
-    --color-warning-content: oklch(17.232% .028 94.818);
-    --color-error: oklch(82.418% .099 33.756);
-    --color-error-content: oklch(16.483% .019 33.756);
-
+    color-scheme:dark;
     box-sizing: bordex-box;
     font-family: sans-serif;
     margin: 0;
     padding: 0;
-    background: var(--color-base-200);
-    color: var(--color-base-content);
+    background: oklch(28.036% .019 264.182);
+    color: oklch(82.901% .031 222.959);
 }
 body {
     padding: 1.5rem;
@@ -47,7 +26,28 @@ main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 5rem;
+    margin-bottom: 6rem;
+}
+p {
+    margin: 0.75rem;
+}
+button {
+    color: oklch(86.133% .141 139.549);
+    border-color: oklch(86.133% .141 139.549) !important;
+    cursor: pointer;
+}
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    text-align: center;
+    background: oklch(26.346% .018 262.177);
+}
+a {
+    text-decoration: none;
+    color: oklch(86.078% .142 206.182);
 }
 #frm {
     margin: 2rem 0;
@@ -59,39 +59,11 @@ main {
     font-size: 1.25rem;
     margin: 0.1rem;
     padding: 0.25rem;
-    border: 1px solid var(--color-base-content);
+    border: 1px solid oklch(82.901% .031 222.959);
     border-radius: 0.25rem;
 }
 #explanation {
     flex-shrink: 1;
-}
-p {
-    margin: 0.75rem;
-}
-button {
-    color: var(--color-primary);
-    border-color: var(--color-primary) !important;
-    cursor: pointer;
-}
-footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 1rem;
-    text-align: center;
-    background: var(--color-base-300);
-}
-a {
-    text-decoration: none;
-    color: var(--color-info);
-}
-#errors {
-    display: none;
-}
-
-.show-errors {
-    display: block;
 }
 </style>
 <script>
@@ -137,7 +109,6 @@ a {
                 <option value="1024">KiB</option>
                 <option value="1">Byte</option>
             </select>
-            <p class="" id="errors"></p>
             <button onclick="dl()">Download</button>
         </div>
         <div class="explanation">
@@ -153,7 +124,7 @@ a {
         </div>
     </main>
     <footer>
-        Hacked together  by <a href="https://bohner.me">Peter</a> during a boring lecture in 2026.
+        Hacked together  by <a href="https://bohner.me">Peter</a> during a boring lecture in 2026. Released to the public domain under the <a href="https://unlicense.org/">unlicense</a>.
     </footer>
 </body>
 </html>
